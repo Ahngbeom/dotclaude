@@ -8,13 +8,13 @@ Custom Claude Code plugin marketplace: retrospective agents and slash commands, 
 
 Install the marketplace:
 ```bash
-claude plugin install https://github.com/ahngbeom/claude-config
+claude plugin install https://github.com/ahngbeom/dotclaude
 ```
 
 Or install the plugin by name:
 ```bash
 # Retrospectives
-claude plugin install productivity-agents@ahngbeom-claude-config
+claude plugin install productivity-agents@ahngbeom-dotclaude
 
 # Agent preference hooks (optional, separate install)
 claude plugin install https://github.com/Ahngbeom/claude-hookify
@@ -25,8 +25,8 @@ claude plugin install https://github.com/Ahngbeom/claude-hookify
 The global instruction file and the scripts it references are tracked under `global/` and installed with the sync script:
 
 ```bash
-git clone https://github.com/ahngbeom/claude-config
-cd claude-config
+git clone https://github.com/ahngbeom/dotclaude
+cd dotclaude
 scripts/sync-global.sh push     # global/ -> ~/.claude (backs up any file it overwrites)
 scripts/sync-global.sh check    # report drift between the two
 scripts/sync-global.sh pull     # ~/.claude -> global/ after editing the live file
@@ -53,7 +53,7 @@ Hook registration is not synced; add the entries from `docs/settings.example.jso
 This marketplace follows the [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) structure.
 
 ```
-ahngbeom-claude-config/
+ahngbeom-dotclaude/
 ├── .claude-plugin/
 │   └── marketplace.json          # Marketplace metadata
 ├── .github/

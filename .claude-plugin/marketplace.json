@@ -1,6 +1,6 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "ahngbeom-claude-config",
+  "name": "ahngbeom-dotclaude",
   "description": "Custom Claude Code plugin: Jira/Git retrospective agents and commands",
   "owner": {
     "name": "ahngbeom",
@@ -15,7 +15,7 @@
       },
       "source": "./plugins/productivity-agents",
       "category": "productivity",
-      "homepage": "https://github.com/Ahngbeom/claude-config"
+      "homepage": "https://github.com/Ahngbeom/dotclaude"
     }
   ]
 }

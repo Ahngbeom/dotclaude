@@ -24,7 +24,7 @@ Productivity Agents 플러그인 사용을 위한 초기 환경 설정 가이드
 플러그인 디렉토리에서 초기화 스크립트를 실행합니다:
 
 ```bash
-cd ~/.claude/plugins/marketplaces/ahngbeom-claude-config/plugins/productivity-agents
+cd ~/.claude/plugins/marketplaces/ahngbeom-dotclaude/plugins/productivity-agents
 ./setup/init.sh
 ```
 
@@ -40,7 +40,7 @@ cd ~/.claude/plugins/marketplaces/ahngbeom-claude-config/plugins/productivity-ag
 
 ```bash
 cd /your/project
-~/.claude/plugins/marketplaces/ahngbeom-claude-config/plugins/productivity-agents/setup/init-project.sh
+~/.claude/plugins/marketplaces/ahngbeom-dotclaude/plugins/productivity-agents/setup/init-project.sh
 ```
 
 ### 3단계: 설정 검증
@@ -48,7 +48,7 @@ cd /your/project
 설정이 올바른지 확인합니다:
 
 ```bash
-cd ~/.claude/plugins/marketplaces/ahngbeom-claude-config/plugins/productivity-agents
+cd ~/.claude/plugins/marketplaces/ahngbeom-dotclaude/plugins/productivity-agents
 ./setup/validate.sh
 ```
 
@@ -111,7 +111,7 @@ Claude Code에서 다음과 같이 요청하세요:
 
 ```json
 {
-  "$schema": "https://raw.githubusercontent.com/Ahngbeom/claude-config/main/plugins/productivity-agents/.claude-plugin/settings-schema.json",
+  "$schema": "https://raw.githubusercontent.com/Ahngbeom/dotclaude/main/plugins/productivity-agents/.claude-plugin/settings-schema.json",
   "atlassian": {
     "defaultUrl": "yourcompany.atlassian.net",
     "user": {
@@ -244,10 +244,10 @@ chmod 600 ~/.claude/.env
 ### 2. 템플릿 복사
 
 ```bash
-cp ~/.claude/plugins/marketplaces/ahngbeom-claude-config/plugins/productivity-agents/setup/templates/productivity-agents.json.template \
+cp ~/.claude/plugins/marketplaces/ahngbeom-dotclaude/plugins/productivity-agents/setup/templates/productivity-agents.json.template \
    ~/.claude/productivity-agents.json
 
-cp ~/.claude/plugins/marketplaces/ahngbeom-claude-config/plugins/productivity-agents/setup/templates/.env.template \
+cp ~/.claude/plugins/marketplaces/ahngbeom-dotclaude/plugins/productivity-agents/setup/templates/.env.template \
    ~/.claude/.env
 ```
 
@@ -273,7 +273,7 @@ mkdir -p ~/.claude/retrospectives
 ### 자동 검증
 
 ```bash
-cd ~/.claude/plugins/marketplaces/ahngbeom-claude-config/plugins/productivity-agents
+cd ~/.claude/plugins/marketplaces/ahngbeom-dotclaude/plugins/productivity-agents
 ./setup/validate.sh
 ```
 
@@ -431,7 +431,7 @@ Claude Code에서 다음을 실행:
 
 3. 설정 재실행:
    ```bash
-   cd ~/.claude/plugins/marketplaces/ahngbeom-claude-config/plugins/productivity-agents
+   cd ~/.claude/plugins/marketplaces/ahngbeom-dotclaude/plugins/productivity-agents
    ./setup/init.sh
    ```
 
@@ -499,7 +499,7 @@ Claude Code에서 다음을 실행:
 **A**: `init.sh`를 다시 실행하면 기존 설정을 백업하고 새로운 설정으로 업데이트됩니다:
 
 ```bash
-cd ~/.claude/plugins/marketplaces/ahngbeom-claude-config/plugins/productivity-agents
+cd ~/.claude/plugins/marketplaces/ahngbeom-dotclaude/plugins/productivity-agents
 ./setup/init.sh
 ```
 
@@ -551,7 +551,7 @@ cd ~/.claude/plugins/marketplaces/ahngbeom-claude-config/plugins/productivity-ag
 
 1. 이 가이드의 트러블슈팅 섹션을 확인하세요
 2. `validate.sh`를 실행하여 설정을 검증하세요
-3. GitHub Issues에 문의하세요: https://github.com/Ahngbeom/claude-config/issues
+3. GitHub Issues에 문의하세요: https://github.com/Ahngbeom/dotclaude/issues
 
 ---
 

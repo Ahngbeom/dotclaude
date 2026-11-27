@@ -1,6 +1,6 @@
-# claude-config
+# dotclaude
 
-Claude Code plugin marketplace (`ahngbeom-claude-config`) plus the tracked copy of the global `~/.claude` files. The agent catalog, routing keywords, slash commands, and install steps live in `README.md`. This file covers working on the repo itself.
+Claude Code plugin marketplace (`ahngbeom-dotclaude`) plus the tracked copy of the global `~/.claude` files. The agent catalog, routing keywords, slash commands, and install steps live in `README.md`. This file covers working on the repo itself.
 
 ## Language Preference
 

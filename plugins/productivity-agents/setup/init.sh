@@ -466,11 +466,11 @@ safe_write() {
 }
 
 # Create productivity-agents.json with error handling
-CONFIG_CONTENT='{'$'\n''  "$schema": "https://raw.githubusercontent.com/Ahngbeom/claude-config/main/plugins/productivity-agents/.claude-plugin/settings-schema.json",'
+CONFIG_CONTENT='{'$'\n''  "$schema": "https://raw.githubusercontent.com/Ahngbeom/dotclaude/main/plugins/productivity-agents/.claude-plugin/settings-schema.json",'
 
 if ! cat > "$CONFIG_FILE" <<EOF
 {
-  "\$schema": "https://raw.githubusercontent.com/Ahngbeom/claude-config/main/plugins/productivity-agents/.claude-plugin/settings-schema.json",
+  "\$schema": "https://raw.githubusercontent.com/Ahngbeom/dotclaude/main/plugins/productivity-agents/.claude-plugin/settings-schema.json",
 EOF
 then
     print_error "설정 파일 생성 실패: $CONFIG_FILE"

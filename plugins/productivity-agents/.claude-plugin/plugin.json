@@ -1,12 +1,12 @@
 {
   "name": "productivity-agents",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Jira/Git retrospective agents and the /jira-retro and /git-retro commands",
   "author": {
     "name": "ahngbeom",
     "email": "ahngbeom@github.com"
   },
-  "homepage": "https://github.com/Ahngbeom/claude-config",
+  "homepage": "https://github.com/Ahngbeom/dotclaude",
   "license": "MIT",
   "keywords": ["productivity", "retrospective", "jira", "git"]
 }

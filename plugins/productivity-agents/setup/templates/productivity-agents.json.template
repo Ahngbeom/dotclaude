@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/Ahngbeom/claude-config/main/plugins/productivity-agents/.claude-plugin/settings-schema.json",
+  "$schema": "https://raw.githubusercontent.com/Ahngbeom/dotclaude/main/plugins/productivity-agents/.claude-plugin/settings-schema.json",
   "atlassian": {
     "defaultUrl": "yourcompany.atlassian.net",
     "user": {
