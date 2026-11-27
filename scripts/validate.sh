@@ -149,5 +149,9 @@ done
 # 11. sync-global behavior against a throwaway CLAUDE_DIR
 bash scripts/test-sync-global.sh >/dev/null || err "sync-global regression tests"
 
+# 12. plugin version bump when plugin files changed, and its regression tests
+scripts/check-plugin-versions.sh || err "plugin version not bumped"
+bash scripts/test-plugin-versions.sh >/dev/null || err "plugin version check regression tests"
+
 [ "$fail" = 0 ] && echo "VALIDATION PASSED" || echo "VALIDATION FAILED"
 exit $fail

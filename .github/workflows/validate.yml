@@ -8,7 +8,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Install jq
         run: sudo apt-get update && sudo apt-get install -y jq
       - name: Run validation
+        env:
+          PLUGIN_VERSION_BASE: origin/${{ github.base_ref || 'main' }}
         run: bash scripts/validate.sh

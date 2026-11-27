@@ -12,7 +12,7 @@ Respond in Korean (한국어) unless explicitly requested otherwise.
 |------|------|
 | `.claude-plugin/marketplace.json` | Marketplace manifest. Every `plugins/<name>` is listed here with a `name` matching its `plugin.json` |
 | `plugins/<name>/` | One plugin per domain: `.claude-plugin/plugin.json`, `agents/*.md`, `commands/*.md`, `evals/route-<agent>/` |
-| `global/` | Tracked `~/.claude` files: `CLAUDE.md`, `hooks/` (guards, `canonical_pin.py`, tests), `cleanup.sh`, and `skills/` directories. Synced with `scripts/sync-global.sh` |
+| `global/` | Tracked `~/.claude` files: `CLAUDE.md`, `hooks/` (guards, `canonical_pin.py`, `dotclaude-update-check.py`, tests), `cleanup.sh`, and `skills/` directories. Synced with `scripts/sync-global.sh` |
 | `docs/` | Guides, `settings.example.json`, and design specs under `docs/superpowers/` |
 
 ## Conventions
@@ -31,6 +31,7 @@ Respond in Korean (한국어) unless explicitly requested otherwise.
 - `scripts/validate.sh` (needs `jq`) runs the same checks as CI: JSON validity, plugin/marketplace consistency, frontmatter rules, skill reference files, README catalog drift (`scripts/check-readme.py`: counts, agent rows and colors, command rows, `plugin:agent` references), script syntax, hook unit tests, and `scripts/test-sync-global.sh`.
 - Single hook test: `python3 global/hooks/tests/guard_work_checkout_test.py GuardWorkCheckoutTest` (plain `unittest`; any `Class` or `Class.test_name`).
 - `scripts/sync-global.sh check` reports drift between `global/` and `~/.claude`. Local only; CI has no `~/.claude`.
+- Plugin release: bump `.claude-plugin/plugin.json` `version` whenever files under `plugins/<name>/` change. Marketplace auto-update ships only a changed version string, and `scripts/check-plugin-versions.sh` (in `validate.sh`, base `PLUGIN_VERSION_BASE`, default `origin/main`) fails otherwise.
 - `claude plugin eval plugins/<name> --ablation none` after changing an agent `description`. Each `evals/route-<agent>/` case sends one request and passes when Claude delegates to that agent. Local only: it calls the model and costs about $0.07 per run.
 
 ## Using the Plugins From This Machine

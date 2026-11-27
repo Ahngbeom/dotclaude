@@ -40,6 +40,8 @@ scripts/sync-global.sh pull     # ~/.claude -> global/ after editing the live fi
 | `global/hooks/install-canonical-pin.sh` | `~/.claude/hooks/install-canonical-pin.sh` | Links `canonical_pin.py` into every `~/work/*` checkout; `--check` reports status only |
 | `global/hooks/guard-work-checkout.py` | `~/.claude/hooks/guard-work-checkout.py` | `PreToolUse` hook that blocks edits and mutating `git` commands in a `~/work` canonical checkout; work happens in `~/work/.worktrees/` |
 | `global/hooks/tests/guard_work_checkout_test.py` | `~/.claude/hooks/tests/guard_work_checkout_test.py` | Tests for `guard-work-checkout.py`, run by `scripts/validate.sh` |
+| `global/hooks/dotclaude-update-check.py` | `~/.claude/hooks/dotclaude-update-check.py` | `SessionStart` hook that reports unapplied `global/` changes: upstream commits (fetched at most every 20h) or drift from `~/.claude`. Set `DOTCLAUDE_REPO` to your clone; defaults to the marketplace install |
+| `global/hooks/tests/dotclaude_update_check_test.py` | `~/.claude/hooks/tests/dotclaude_update_check_test.py` | Tests for `dotclaude-update-check.py`, run by `scripts/validate.sh` |
 | `global/hooks/tests/canonical_pin_test.py` | `~/.claude/hooks/tests/canonical_pin_test.py` | Tests for `canonical_pin.py` against real git commands, run by `scripts/validate.sh` |
 | `global/cleanup.sh` | `~/.claude/cleanup.sh` | `~/.claude` housekeeping, run by the `SessionStart` hook |
 | `global/skills/korean-docs/` | `~/.claude/skills/korean-docs/` | Korean writing skill: channel templates (MR/PR, Jira, reports, tech docs), style, and review checklist |
@@ -65,7 +67,7 @@ ahngbeom-dotclaude/
 ├── global/                       # Tracked ~/.claude files (see Global Configuration)
 │   ├── CLAUDE.md
 │   ├── cleanup.sh
-│   ├── hooks/                    # guard-k8s.py, guard-work-checkout.py, canonical_pin.py + installer and tests
+│   ├── hooks/                    # guards, canonical_pin.py + installer, dotclaude-update-check.py, tests
 │   └── skills/                   # korean-docs, result-capture
 ├── plugins/
 │   └── productivity-agents/      # 3 agents + 2 commands

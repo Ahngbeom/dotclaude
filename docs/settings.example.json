@@ -50,6 +50,11 @@
             "type": "command",
             "command": "~/.claude/cleanup.sh auto 2>/dev/null || true",
             "async": true
+          },
+          {
+            "type": "command",
+            "command": "python3 ~/.claude/hooks/dotclaude-update-check.py",
+            "timeout": 15
           }
         ]
       }

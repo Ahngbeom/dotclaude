@@ -15,6 +15,8 @@ FILES=(
   "hooks/tests/canonical_pin_test.py"
   "hooks/guard-work-checkout.py"
   "hooks/tests/guard_work_checkout_test.py"
+  "hooks/dotclaude-update-check.py"
+  "hooks/tests/dotclaude_update_check_test.py"
   "cleanup.sh"
 )
 DIRS=(
