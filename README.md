@@ -2,8 +2,6 @@
 
 Custom Claude Code plugin marketplace: retrospective agents and slash commands, plus the tracked global `~/.claude` files.
 
-> Acme UI/UX beta guidance in this repository is a personal experiment for consistent local work. It is not an official team standard and should not contain sensitive patient data, private screenshots, credentials, or unreleased business details.
-
 ## Installation
 
 ### Marketplace Plugin (Recommended)
@@ -61,8 +59,6 @@ ahngbeom-claude-config/
 ├── .github/
 │   └── workflows/
 │       └── validate.yml          # CI validation
-├── codex/
-│   └── skills/                   # Codex skill source documents
 ├── docs/
 │   ├── settings.example.json
 │   └── superpowers/
@@ -70,16 +66,13 @@ ahngbeom-claude-config/
 │   ├── CLAUDE.md
 │   ├── cleanup.sh
 │   ├── hooks/                    # guard-k8s.py, guard-work-checkout.py, canonical_pin.py + installer and tests
-│   └── skills/korean-docs/       # Global Korean writing skill
+│   └── skills/                   # korean-docs, result-capture
 ├── plugins/
 │   └── productivity-agents/      # 3 agents + 2 commands
 ├── scripts/
 │   ├── notify.sh
 │   ├── sync-global.sh            # global/ <-> ~/.claude
-│   ├── sync-shared.sh
 │   └── validate.sh               # Local & CI validation
-├── shared/
-│   └── references/               # Canonical shared assets
 └── README.md
 ```
 
@@ -172,10 +165,6 @@ Applies only where the plugin is installed and enabled (`~/.claude/plugins/insta
 | Frontend design aesthetics | `frontend-design` | - |
 | Playwright browser automation | `playwright` (MCP) | - |
 | Retrospectives | - | `/jira-retro`, `/git-retro` |
-
-### Codex Skill Source
-
-The Acme UI/UX beta Codex skill source lives in `codex/skills/acme-ui-ux-beta/`. It is intentionally not registered in the Claude marketplace. Install it into a personal Codex environment by copying or symlinking that directory when needed.
 
 ---
 

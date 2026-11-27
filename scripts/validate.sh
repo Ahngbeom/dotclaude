@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Validate marketplace/plugin/agent/command/skill specs and shared sync.
+# Validate marketplace/plugin/agent/command/skill specs and sync scripts.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 fail=0
@@ -121,7 +121,7 @@ for f in $(find plugins -path '*/commands/*.md' -o -path '*/references/*.md' 2>/
   done
 done
 
-# 6. skill frontmatter + name/dir + referenced files (codex + global + any plugin skills)
+# 6. skill frontmatter + name/dir + referenced files (global + any plugin skills)
 for f in $(find . -name SKILL.md -not -path './.git/*'); do
   dir=$(dirname "$f")
   name=$(fm "$f" name)
@@ -133,8 +133,6 @@ for f in $(find . -name SKILL.md -not -path './.git/*'); do
   done
 done
 
-# 7. shared sync drift
-scripts/sync-shared.sh --check || err "shared references drift"
 
 # 8. README catalog vs plugins/
 python3 scripts/check-readme.py || err "README catalog drift"
