@@ -25,10 +25,14 @@ Respond in Korean (한국어) unless explicitly requested otherwise.
 - Skill vs command: user-invoked `/name` goes in `commands/`, model-invoked goes in `skills/<name>/SKILL.md`. Plugins ship commands only; model-invoked skills live under `global/skills/`.
 - Plugin metadata: `version` is semver and `license` matches the root `LICENSE`.
 - Global instruction edits: change either `~/.claude/CLAUDE.md` or `global/CLAUDE.md`, then run `scripts/sync-global.sh pull` or `push` so both match before committing.
+- Path under `global/` not already covered by `FILES` or a `DIRS` directory in `scripts/sync-global.sh`: add it to one of them, or it is never synced and `check` stays silent. Never list a file in both: `pull` copies `FILES` before the `DIRS` uncommitted-change guard runs.
+- New shared reference: `scripts/sync-shared.sh` hard-codes one `SRC` and its `DESTS`; extend the script, not just `shared/references/`.
+- Skill `references/*.md` or `templates/*.md` paths written in backticks inside `SKILL.md` must exist; `validate.sh` checks them.
 
 ## Verification
 
-- `scripts/validate.sh` runs the same checks as CI: JSON validity, plugin/marketplace consistency, frontmatter rules, shared-asset drift, README catalog drift (`scripts/check-readme.py`: counts, agent rows and colors, command rows, `plugin:agent` references), script syntax.
+- `scripts/validate.sh` (needs `jq`) runs the same checks as CI: JSON validity, plugin/marketplace consistency, frontmatter rules, skill reference files, shared-asset drift, README catalog drift (`scripts/check-readme.py`: counts, agent rows and colors, command rows, `plugin:agent` references), script syntax, hook unit tests, and `scripts/test-sync-global.sh`.
+- Single hook test: `python3 global/hooks/tests/guard_work_checkout_test.py GuardWorkCheckoutTest` (plain `unittest`; any `Class` or `Class.test_name`).
 - `scripts/sync-global.sh check` reports drift between `global/` and `~/.claude`. Local only; CI has no `~/.claude`.
 - `scripts/sync-shared.sh --check` after editing anything under `shared/`.
 - `claude plugin eval plugins/<name> --ablation none` after changing an agent `description`. Each `evals/route-<agent>/` case sends one request and passes when Claude delegates to that agent. Local only: it calls the model and costs about $0.07 per run.
