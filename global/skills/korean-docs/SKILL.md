@@ -21,10 +21,11 @@ description: Use when writing or revising Korean prose for human readers — MR/
 ## 절차
 
 1. 종류를 판별하고 해당 템플릿 하나만 읽는다.
-2. `references/style.md`와 `references/layout.md`를 읽는다.
-3. 다이어그램이 나을지 `~/.claude/CLAUDE.md` Visuals 규칙으로 판단한다.
-4. 골격을 채워 초안을 쓴다. 입력에 없는 값은 "확인 필요"로 남기고, 입력에 이름만 있는 코드의 동작이나 입력에 없는 인과는 쓰지 않는다(`style.md` 사실 범위).
-5. `references/checklist.md`의 모든 항목에 답하고, '아니오'를 고친 뒤 제출한다.
+2. `references/style.md`, `references/layout.md`, `references/visuals.md`를 읽는다.
+3. `references/visuals.md` 도식 선택표에 맞는 내용은 도식으로 그리고, 그 내용은 텍스트에서 뺀다.
+4. 결과가 화면에 보이는 작업이면 `result-capture` 스킬 절차를 따른다. 캡처 여부는 그 절차가 환경 판정 뒤에 묻는다.
+5. 골격을 채워 초안을 쓴다. 입력에 없는 값은 "확인 필요"로 남기고, 입력에 이름만 있는 코드의 동작이나 입력에 없는 인과는 쓰지 않는다(`style.md` 사실 범위).
+6. `references/checklist.md`의 모든 항목에 답하고, '아니오'를 고친 뒤 제출한다.
 
 사용자가 섹션 구성이나 어미를 직접 지정하면 그 지정이 템플릿보다 우선한다. 문체와 검수 규칙은 그대로 적용한다.
 
@@ -34,4 +35,5 @@ description: Use when writing or revising Korean prose for human readers — MR/
 - 한 문서 안에서 서술 어미를 섞지 않는다.
 - 번역투(`~에 대해`, `~를 가지다`, `~되어지다`, `~하는 것이 가능하다`)를 쓰지 않는다.
 - 같은 형식이 반복되는 정보는 표나 목록으로 쓰고, 문단은 3문장을 넘기지 않는다.
+- 섹션 본문은 문단 1개 또는 목록 5항목 안에서 끝내고, 넘치면 도식으로 옮긴다.
 - '완료'라고 쓴 항목에는 확인 방법을 붙이고, 확인하지 않았으면 그렇게 쓴다.

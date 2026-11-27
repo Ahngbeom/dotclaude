@@ -23,7 +23,8 @@ scripts/sync-global.sh check >/dev/null && bad "B modified file not detected" ||
 BAK="$tmp/sync-global-backups/skills"
 scripts/sync-global.sh push >/dev/null
 ls -d "$BAK"/korean-docs-* >/dev/null 2>&1 && ok "C backup under sync-global-backups/" || bad "C no backup under sync-global-backups/skills/"
-[ "$(ls "$tmp/skills")" = "korean-docs" ] && ok "C nothing leaked into skills/" || bad "C extra entries in skills/: $(ls "$tmp/skills" | tr '\n' ' ')"
+leaked=$(ls "$tmp/skills" | grep -vx -e korean-docs -e result-capture)
+[ -z "$leaked" ] && ok "C nothing leaked into skills/" || bad "C extra entries in skills/: $(echo $leaked)"
 [ -e "$tmp/backups" ] && bad "C backup written to Claude Code backups/" || ok "C backups/ untouched"
 
 # D. push removes files that no longer exist in the repo
@@ -64,13 +65,21 @@ scripts/sync-global.sh pull >/dev/null 2>&1 && bad "H pull ran over uncommitted 
 [ -f "$probe" ] && ok "H uncommitted file survived" || bad "H uncommitted file deleted by pull"
 rm -f "$probe"
 
-# I. pull mirrors cleanly when the repo dir has no local changes
-if [ -z "$(git status --porcelain -- "global/$DIR")" ]; then
+# I. pull mirrors cleanly when no synced repo dir has local changes
+if [ -z "$(git status --porcelain -- global/skills)" ]; then
   scripts/sync-global.sh pull >/dev/null && ok "I clean pull succeeds" || bad "I clean pull failed"
-  [ -z "$(git status --porcelain -- "global/$DIR")" ] && ok "I clean pull leaves repo unchanged" || bad "I clean pull changed repo"
+  [ -z "$(git status --porcelain -- global/skills)" ] && ok "I clean pull leaves repo unchanged" || bad "I clean pull changed repo"
 else
-  echo "skip: I (global/$DIR has local changes)"
+  echo "skip: I (global/skills has local changes)"
 fi
+
+# J. a machine-local file beside the synced dirs survives push
+touch "$tmp/result-capture.local.md"
+scripts/sync-global.sh push >/dev/null
+[ -f "$tmp/result-capture.local.md" ] && ok "J local env list survives push" || bad "J push removed result-capture.local.md"
+
+# K. push installs result-capture
+[ -f "$tmp/skills/result-capture/SKILL.md" ] && ok "K push installs result-capture" || bad "K push did not install skills/result-capture"
 
 [ "$fail" = 0 ] && echo "SYNC TESTS PASSED" || echo "SYNC TESTS FAILED"
 exit $fail

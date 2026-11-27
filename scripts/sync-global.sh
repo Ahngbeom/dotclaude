@@ -19,6 +19,7 @@ FILES=(
 )
 DIRS=(
   "skills/korean-docs"
+  "skills/result-capture"
 )
 
 mode="${1:-check}"
