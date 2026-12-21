@@ -4,7 +4,7 @@ Global Claude Code guidance for `~/.claude`. Repository-local `CLAUDE.md` files 
 
 ## Core Workflow
 
-- Default to the loop: inspect real state -> plan or clarify -> set test criteria -> implement narrowly -> verify -> summarize.
+- Look at the real state before changing it, decide how the change will be verified before implementing it, keep the change narrow, and verify it before summarizing.
 - Ground conclusions in files, diffs, logs, commands, and tests. Do not infer repository shape from memory when the workspace can answer it.
 - For feature or bugfix work, prefer test-first or test-near implementation. Add focused regression coverage where behavior could break again.
 - For review requests, use a code-review stance: findings first, ordered by severity, with file/line references and test gaps. Do not rewrite the code unless asked, and put bugs, regressions, unsafe assumptions, and missing tests before style.
