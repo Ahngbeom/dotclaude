@@ -19,7 +19,7 @@
 |---|---|
 | GitLab, GitHub, Obsidian | ` ```mermaid ` 코드 블록 |
 | Jira, Confluence | `d2 <name>.d2 <name>.png`로 만든 PNG 첨부 |
-| Artifact | inline SVG (`artifact-diagramming` 스킬을 먼저 로드) |
+| Artifact | inline SVG (Artifact 서버 `guide`의 diagrams 주제를 먼저 읽음) |
 
 ## 도식 규칙
 
