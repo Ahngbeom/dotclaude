@@ -58,7 +58,7 @@ The same change reads differently in each channel because each has a different r
 | Claude Artifact | Reviewer and developer together | A plain-language summary anyone can act on, first. Developer detail in its own section below it | Undefined jargon, raw logs or dumps in the main flow, terminal-style narration |
 
 - Structure over prose: headings, numbered verification steps, tables, before/after. The reader should find their answer by scanning.
-- Visuals: before drafting a Jira issue, MR/PR body, Artifact, or report, check whether a diagram would carry the content better than prose — a flow with branches or 3+ steps, calls across services or components, state transitions, before/after structure. If one would, draw it by default without asking, cut the prose it replaces, and say in one line what it shows. Draw nothing for a trivial change or a commit message. Use what the channel renders: Mermaid in GitLab/GitHub/Obsidian; Jira does not render Mermaid without an app, so use a table, an attached image, or a link to an Artifact. Load `artifact-diagramming` for Artifact diagrams.
+- Visuals: before drafting a Jira issue, MR/PR body, Artifact, or report, check whether a diagram would carry the content better than prose — a flow with branches or 3+ steps, calls across services or components, state transitions, before/after structure. If one would, draw it by default without asking, cut the prose it replaces, and say in one line what it shows. Draw nothing for a trivial change or a commit message. Use what the channel renders: Mermaid in GitLab/GitHub/Obsidian; Jira does not render Mermaid without an app, so use a table, an attached image, or a link to an Artifact. For Artifact diagrams, read the Artifact server's `guide` diagrams topic first.
 - Order is outcome, then how to confirm it, then caveats. A Jira comment that opens with a class name has the wrong reader in mind.
 - Any "done" in Jira or an MR/PR body names how it was verified. If it was not, say so.
 - Check the reader before posting. Jira: "Can they act on this without opening the code?" MR/PR: "Can they review this without asking me?" Artifact: "Can both readers use this without asking the other?"
@@ -102,7 +102,7 @@ The same change reads differently in each channel because each has a different r
 - Read-only inspection IS allowed by default (`kubectl get/describe/logs/top/explain`, `kubectl rollout status`, `helm list/status`, `argocd app get/list`). Use these freely to diagnose.
 - **A stricter workspace or repo rule always wins over the default above.** Where a local `AGENTS.md`/`CLAUDE.md` requires approval for read-only cluster access, ask first — even when the `guard-k8s.py` hook would allow the command. A permissive hook is not permission.
 - If a cluster change is genuinely needed, explain the exact command and its effect, then let the human run it directly (`!` prefix in the prompt, or their own terminal). Never try to bypass the hook via shell chaining, encoding, or alternate binaries.
-- If a Kubernetes MCP server is connected, add its write tools to `permissions.deny` in `~/.claude/settings.json`. The hook covers `Bash` only.
+- If a Kubernetes MCP server is connected, tell the user to add its write tools to `permissions.deny` in `~/.claude/settings.json`; the human edits that file. The hook covers `Bash` only.
 
 ## Scope Boundaries
 
